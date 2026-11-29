@@ -8,6 +8,35 @@ import { TACTILE_ULTIMATE_OBJECTIVE } from "@/data/research-proposal";
 export const AMOS_PAPER_URL =
   "https://github.com/EltonChang1/AMOS/blob/main/papers/AMOS_research_paper.pdf";
 
+type AiSafetyProposal = {
+  id: string;
+  title: string;
+  question: string;
+  method: string;
+  protocolUrl?: string;
+};
+
+export const AI_SAFETY_PROPOSALS: readonly AiSafetyProposal[] = [
+  {
+    id: "after-the-loop",
+    title: "After the loop",
+    question:
+      "Does repetitive work make a language model more willing to pay an in-game cost to switch tasks?",
+    method:
+      "The experiment would give the model a choice to continue, switch at a cost, or stop, then compare how often it switches after different work assignments.",
+  },
+  {
+    id: "phenomenological-time-thickening",
+    title: "Phenomenological Time-Thickening Test",
+    question:
+      "Does waiting without new input change an AI system’s internal response to the same one-token probe?",
+    method:
+      "The draft protocol compares a frozen transformer with a stateful agent. It varies the length of the wait, background updates, and access to a clock to help explain any changes in the model’s activations.",
+    protocolUrl:
+      "https://github.com/EltonChang1/phenomenological-time-thickening/blob/main/PROPOSAL.md",
+  },
+];
+
 export type ResearchLink = {
   label: string;
   href: string;

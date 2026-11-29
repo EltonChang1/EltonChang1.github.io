@@ -6,7 +6,7 @@ import { BrandHomeLink } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { DottedSurface } from "@/components/ui/dotted-surface";
-import { RESEARCH_PAGE_PATH } from "@/constants/research";
+import { AI_SAFETY_PROPOSALS_PATH, RESEARCH_PAGE_PATH } from "@/constants/research";
 import { RESUME_PAGE_PATH, RESUME_PDF_URL } from "@/constants/resume";
 import { SITE_EMAIL } from "@/constants/social";
 import { COT_MONITORING } from "@/data/cot-monitoring";
@@ -134,13 +134,21 @@ export function HeroSection() {
                   </Button>
                 </AnimatedGroup>
 
-                <Link
-                  to={COT_MONITORING.path}
-                  className="mx-auto mt-6 inline-flex max-w-full items-center gap-2 rounded-sm text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Latest research · {COT_MONITORING.title}
-                  <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                </Link>
+                <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
+                  {[
+                    { to: AI_SAFETY_PROPOSALS_PATH, label: "AI safety research proposals" },
+                    { to: COT_MONITORING.path, label: COT_MONITORING.title },
+                  ].map(({ to, label }) => (
+                    <Link
+                      key={to}
+                      to={to}
+                      className="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {label}
+                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

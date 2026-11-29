@@ -10,7 +10,7 @@ export const ABOUT_PHOTO = {
 } as const;
 
 export const ABOUT_LEDE =
-  "I work on AI interpretability and tactile representation for physics engines.";
+  "I work on AI safety and interpretability, and I study how touch can inform physics simulation.";
 
 export const ABOUT_STORY = [
   "I still build for an audience of one. My Pokémon Go radar and stock dashboard got daily use, which is the most honest review I know.",
