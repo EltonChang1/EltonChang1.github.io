@@ -63,11 +63,11 @@ export function HeroSection() {
               <div className="text-center sm:mx-auto lg:mr-auto lg:mt-0">
                 <AnimatedGroup variants={transitionVariants}>
                   <Link
-                    to="/projects#amos"
+                    to="/cladum"
                     className="group bg-muted hover:bg-background dark:hover:border-t-border mx-auto flex w-fit items-center gap-4 rounded-full border p-1 pl-4 shadow-md shadow-black/5 transition-all duration-300 dark:border-t-white/5 dark:shadow-zinc-950"
                   >
                     <span className="text-foreground text-sm">
-                      Now: co-founding AMOS
+                      Co-Founder of Cladum
                     </span>
                     <span className="block h-4 w-0.5 border-l bg-white dark:border-background dark:bg-zinc-700" />
 
@@ -94,16 +94,6 @@ export function HeroSection() {
                     software that shows its work: AI analysis that cites its
                     evidence, risk scores that explain themselves, and tools I
                     actually use.
-                  </p>
-                  <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
-                    I’m a{" "}
-                    <Link
-                      to="/cladum"
-                      className="rounded-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                    >
-                      Co-Founder of Cladum
-                    </Link>
-                    , a simulator for robotic touch.
                   </p>
                 </AnimatedGroup>
 
