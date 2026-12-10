@@ -95,6 +95,16 @@ export function HeroSection() {
                     evidence, risk scores that explain themselves, and tools I
                     actually use.
                   </p>
+                  <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
+                    I’m a{" "}
+                    <Link
+                      to="/cladum"
+                      className="rounded-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    >
+                      Co-Founder of Cladum
+                    </Link>
+                    , a simulator for robotic touch.
+                  </p>
                 </AnimatedGroup>
 
                 <AnimatedGroup

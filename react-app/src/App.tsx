@@ -7,6 +7,7 @@ import {
   RESEARCH_PROPOSAL_PAGE_PATH,
 } from "@/constants/research";
 import { RESUME_PAGE_PATH } from "@/constants/resume";
+import { CladumPage } from "@/pages/cladum-page";
 import { CotMonitoringPage } from "@/pages/cot-monitoring-page";
 import { HomePage } from "@/pages/home-page";
 import { OpenSourcePage } from "@/pages/open-source-page";
@@ -20,6 +21,7 @@ export default function App() {
     <Routes>
       <Route element={<SiteLayout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/cladum" element={<CladumPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/open-source" element={<OpenSourcePage />} />
         <Route path={RESEARCH_PAGE_PATH} element={<ResearchPage />} />
