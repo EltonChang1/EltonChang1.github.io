@@ -6,12 +6,6 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 `/research` is the research index: the AMOS paper, the Tactile World proposal, and Assay. Navigation labels this route **Research**. `/research-proposal` is the Tactile World proposal itself — research question, completed work, proposed experiments, evaluation plan, and references. Keep completed evidence and proposed milestones distinct when updating `src/pages/research-proposal-page.tsx`, and retain both direct GitHub Pages route entries in `.github/workflows/deploy-github-pages.yml`.
 
-## Resume pages
-
-`/resume` is the table of contents. Purpose-specific pages live at `/resume/general`, `/resume/software-engineering`, `/resume/robotics`, `/resume/research`, and `/resume/data-science`. Each has its own PDF preview, named download, and links to the other versions.
-
-The catalog is maintained in `src/constants/resume.ts`. Download PDFs are served from `public/Elton_Chang_Resume.pdf` and `public/resumes/`. From the repository root, `python output/resume/build_all_resumes.py` rebuilds, synchronizes, and checks all resume files using the saved ATS guidance. Keep the route entry points in `.github/workflows/deploy-github-pages.yml` aligned when adding a new purpose page.
-
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

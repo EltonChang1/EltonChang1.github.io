@@ -8,7 +8,6 @@ import {
   RESEARCH_PAGE_PATH,
   RESEARCH_PROPOSAL_PAGE_PATH,
 } from "@/constants/research";
-import { getResumeVersion, RESUME_PAGE_PATH, RESUME_PDF_URL } from "@/constants/resume";
 import { SITE_EMAIL } from "@/constants/social";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +16,6 @@ const menuItems = [
   { name: "Projects", to: "/projects" as const },
   { name: "Open Source", to: "/open-source" as const },
   { name: "Research", to: RESEARCH_PAGE_PATH },
-  { name: "Résumé", to: RESUME_PAGE_PATH },
   { name: "Contact", to: "/#contact" as const },
 ];
 
@@ -35,9 +33,6 @@ export function SiteHeader() {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/$/, "") || "/";
   const { hash } = location;
-  const currentResume = pathname.startsWith(`${RESUME_PAGE_PATH}/`)
-    ? getResumeVersion(pathname.slice(RESUME_PAGE_PATH.length + 1).replace(/\/$/, ""))
-    : undefined;
   const [menuState, setMenuState] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -135,19 +130,6 @@ export function SiteHeader() {
                 </ul>
               </div>
               <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className={cn(isScrolled && "lg:hidden")}
-                >
-                  <a
-                    href={currentResume?.pdfUrl ?? RESUME_PDF_URL}
-                    download={currentResume?.downloadFilename ?? "Elton_Chang_Resume.pdf"}
-                  >
-                    <span>Download PDF</span>
-                  </a>
-                </Button>
                 <Button
                   asChild
                   size="sm"

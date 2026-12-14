@@ -94,19 +94,21 @@ function ExpandedPanel({ project, onClose }: { project: ProjectDefinition; onClo
         </div>
       )}
 
-      <div className="flex flex-wrap gap-3">
-        {details.links.map(({ label, href, external }) => (
-          <Button key={href} size="sm" variant="outline" asChild>
-            {external || href.startsWith("https://") ? (
-              <a href={href} target="_blank" rel="noreferrer">{label}</a>
-            ) : href.endsWith(".html") ? (
-              <a href={href}>{label}</a>
-            ) : (
-              <Link to={href}>{label}</Link>
-            )}
-          </Button>
-        ))}
-      </div>
+      {details.links.length > 0 && (
+        <div className="flex flex-wrap gap-3">
+          {details.links.map(({ label, href, external }) => (
+            <Button key={href} size="sm" variant="outline" asChild>
+              {external || href.startsWith("https://") ? (
+                <a href={href} target="_blank" rel="noreferrer">{label}</a>
+              ) : href.endsWith(".html") ? (
+                <a href={href}>{label}</a>
+              ) : (
+                <Link to={href}>{label}</Link>
+              )}
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

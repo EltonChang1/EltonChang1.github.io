@@ -52,11 +52,17 @@ jobs:
       - name: Create SPA route entry points
         working-directory: react-app
         run: |
-          for route in cladum projects open-source research research/cot-monitoring-interpretability research-proposal resume resume/general resume/software-engineering resume/robotics resume/research resume/data-science; do
+          for route in cladum projects open-source research research/cot-monitoring-interpretability research-proposal; do
             mkdir -p "dist/$route"
             cp dist/index.html "dist/$route/index.html"
           done
           cp dist/index.html dist/404.html
+
+      - name: Exclude résumé downloads from Pages
+        working-directory: react-app
+        run: |
+          rm -f dist/Elton_Chang_Resume.pdf dist/Resume.pdf
+          rm -rf dist/resumes
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

@@ -250,7 +250,7 @@ export const PROJECTS: ProjectDefinition[] = [
         "I compared histogram gradient boosting, LightGBM, XGBoost, and ensembles. We evaluated ranking with ROC AUC and used a top-three hit rate to test whether supported recommendations appeared on the advisor’s shortlist.",
       ],
       screenshots: [],
-      links: [{ label: "View resume", href: "/resume" }],
+      links: [],
     },
   },
   {

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { DottedSurface } from "@/components/ui/dotted-surface";
 import { AI_SAFETY_PROPOSALS_PATH } from "@/constants/research";
-import { RESUME_PAGE_PATH } from "@/constants/resume";
 import { COT_MONITORING } from "@/data/cot-monitoring";
 import { cn } from "@/lib/utils";
 
@@ -102,7 +101,7 @@ export function HeroSection() {
                   },
                   ...transitionVariants,
                 }}
-                className="mt-12 flex flex-col items-center justify-center gap-2 md:flex-row"
+                className="mt-12 flex justify-center"
               >
                 <div className="rounded-[14px] border border-border/80 bg-foreground/10 p-0.5">
                   <Button
@@ -115,16 +114,6 @@ export function HeroSection() {
                     </Link>
                   </Button>
                 </div>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="ghost"
-                  className="h-11 rounded-xl px-5"
-                >
-                  <Link to={RESUME_PAGE_PATH}>
-                    <span className="text-nowrap">View résumé</span>
-                  </Link>
-                </Button>
               </AnimatedGroup>
 
               <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">

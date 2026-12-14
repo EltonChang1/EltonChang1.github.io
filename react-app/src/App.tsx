@@ -9,7 +9,6 @@ import {
   RESEARCH_PAGE_PATH,
   RESEARCH_PROPOSAL_PAGE_PATH,
 } from "@/constants/research";
-import { RESUME_PAGE_PATH } from "@/constants/resume";
 import { CladumPage } from "@/pages/cladum-page";
 import { CotMonitoringPage } from "@/pages/cot-monitoring-page";
 import { HomePage } from "@/pages/home-page";
@@ -17,7 +16,6 @@ import { OpenSourcePage } from "@/pages/open-source-page";
 import { ProjectsPage } from "@/pages/projects-page";
 import { ResearchPage } from "@/pages/research-page";
 import { ResearchProposalPage } from "@/pages/research-proposal-page";
-import { ResumeDetailPage, ResumePage } from "@/pages/resume-page";
 
 function NotFoundPage() {
   useEffect(() => {
@@ -44,8 +42,6 @@ export default function App() {
         <Route path={RESEARCH_PAGE_PATH} element={<ResearchPage />} />
         <Route path={COT_MONITORING_PAGE_PATH} element={<CotMonitoringPage />} />
         <Route path={RESEARCH_PROPOSAL_PAGE_PATH} element={<ResearchProposalPage />} />
-        <Route path={RESUME_PAGE_PATH} element={<ResumePage />} />
-        <Route path={`${RESUME_PAGE_PATH}/:resumeSlug`} element={<ResumeDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
