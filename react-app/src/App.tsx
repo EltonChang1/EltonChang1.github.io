@@ -1,6 +1,9 @@
-import { Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, Route, Routes } from "react-router-dom";
 
 import { SiteLayout } from "@/components/site-layout";
+import { Button } from "@/components/ui/button";
+import { InnerPageHero } from "@/components/ui/inner-page-hero";
 import {
   COT_MONITORING_PAGE_PATH,
   RESEARCH_PAGE_PATH,
@@ -16,6 +19,20 @@ import { ResearchPage } from "@/pages/research-page";
 import { ResearchProposalPage } from "@/pages/research-proposal-page";
 import { ResumeDetailPage, ResumePage } from "@/pages/resume-page";
 
+function NotFoundPage() {
+  useEffect(() => {
+    document.title = "Page not found — Elton Chang";
+  }, []);
+
+  return (
+    <InnerPageHero title="Page not found">
+      <Button asChild>
+        <Link to="/">Back to home</Link>
+      </Button>
+    </InnerPageHero>
+  );
+}
+
 export default function App() {
   return (
     <Routes>
@@ -29,6 +46,7 @@ export default function App() {
         <Route path={RESEARCH_PROPOSAL_PAGE_PATH} element={<ResearchProposalPage />} />
         <Route path={RESUME_PAGE_PATH} element={<ResumePage />} />
         <Route path={`${RESUME_PAGE_PATH}/:resumeSlug`} element={<ResumeDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

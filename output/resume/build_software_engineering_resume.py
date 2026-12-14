@@ -160,8 +160,8 @@ gap(7)
 
 section("Open Source Contributions")
 open_source_top = Y
-paragraph("Merged contributions include vLLM TPU Inference (KV-cache connector), Apache DataFusion (Rust SQL engine), SQLFluff (SparkSQL parser), Career Ops (JavaScript), and HoloViz Panel (three UI-state fixes).", bullet=True)
-paragraph("Opened inference-infrastructure pull requests to Dynamo (VRAM-aware pytest workers), ONNX Runtime (CUDA CMake), and vLLM Production Stack (Kubernetes probe).", bullet=True)
+paragraph("Merged fixes to Apache DataFusion (SQL settings), SQLFluff (SparkSQL parser), Career Ops (HTML parsing), and HoloViz Panel (three UI-state fixes).", bullet=True)
+paragraph("Submitted PRs for vLLM TPU KV-cache transfers, Dynamo VRAM-aware pytest workers, ONNX Runtime CUDA builds, and vLLM Production Stack Kubernetes probes.", bullet=True)
 links.append(("https://eltonchang1.github.io/open-source", (LEFT + 25, Y + SIZE - 2, RIGHT, open_source_top + SIZE - 1)))
 gap(7)
 

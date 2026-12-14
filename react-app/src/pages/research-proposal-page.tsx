@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { InnerPageHero } from "@/components/ui/inner-page-hero";
@@ -13,8 +13,6 @@ import {
   COMPLETED_WORK,
   EVALUATION_PLAN,
   PROPOSAL_SECTIONS,
-  PROPOSAL_UPDATED,
-  PROPOSAL_WRITING_REFERENCES,
   RESEARCH_AIMS,
   RESEARCH_MILESTONES,
   RESEARCH_RISKS,
@@ -57,26 +55,19 @@ export function ResearchProposalPage() {
     <div className="min-h-full bg-background">
       <InnerPageHero
         title="Tactile World"
-        subtitle="A research proposal for predicting touch, contact forces, and object motion from brief interactions."
+        subtitle="A proposal to model how objects respond to touch."
         className="pb-10 md:pb-12 lg:pb-14"
       >
         <p className="text-sm text-muted-foreground">
-          Independent research · Updated <time dateTime={PROPOSAL_UPDATED}>October 13, 2026</time>
+          Independent research · Published <time dateTime="2026-10-13">October 13, 2026</time>
           {" · "}
           <Link to={RESEARCH_PAGE_PATH} className="rounded-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             All research
           </Link>
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button asChild>
-            <Link to={`${RESEARCH_PROPOSAL_PAGE_PATH}#question`}>
-              Read the proposal <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </Button>
-          <Button variant="outline" asChild>
-            <a href={`mailto:${SITE_EMAIL}?subject=Tactile%20World%20research%20proposal`}>Discuss the research</a>
-          </Button>
-        </div>
+        <Button variant="outline" className="mt-6" asChild>
+          <a href={`mailto:${SITE_EMAIL}?subject=Tactile%20World%20research%20proposal`}>Discuss the research</a>
+        </Button>
       </InnerPageHero>
 
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-14">
@@ -84,7 +75,7 @@ export function ResearchProposalPage() {
           <nav aria-labelledby="proposal-contents-heading">
             <h2 id="proposal-contents-heading" className="mb-3 text-sm font-semibold text-foreground">On this page</h2>
             <ol className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-1">
-              {PROPOSAL_SECTIONS.map((section, index) => (
+              {PROPOSAL_SECTIONS.map((section) => (
                 <li key={section.id}>
                   <Link
                     to={`${RESEARCH_PROPOSAL_PAGE_PATH}#${section.id}`}
@@ -94,7 +85,6 @@ export function ResearchProposalPage() {
                       hash === `#${section.id}` ? "bg-muted font-medium text-foreground" : "text-muted-foreground",
                     )}
                   >
-                    <span aria-hidden="true" className="font-mono text-xs">{String(index + 1).padStart(2, "0")}</span>
                     {section.label}
                   </Link>
                 </li>
@@ -106,29 +96,29 @@ export function ResearchProposalPage() {
         <article className="min-w-0 max-w-4xl space-y-12 text-base leading-relaxed text-muted-foreground md:space-y-16">
           <ProposalSection id="question" title="Research question">
             <p className="text-lg font-medium leading-relaxed text-foreground">
-              Can brief touch establish a reusable model of an object's surface that predicts what a new action will feel like and how the object will move?
+              Can a brief touch predict the vibration, contact forces, and motion caused by a new action?
             </p>
             <div className="mt-6 rounded-xl border border-border bg-muted/50 px-5 py-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Ultimate objective</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Long-term goal</p>
               <p className="mt-2 text-lg font-medium leading-relaxed text-foreground">{TACTILE_ULTIMATE_OBJECTIVE}</p>
             </div>
             <p className="mt-4">
-              The first study is narrower: controlled sliding with one contact pair. Room-scale scenes and multi-step planning follow only after contact prediction is validated.
+              The first planned physical study focuses on controlled sliding between a pad and one surface.
+              The hypothesis is that local surface properties and action conditions improve predictions
+              on unseen surfaces over matched retrieval and constant-friction baselines.
             </p>
-            <p className="mt-4"><strong className="text-foreground">Hypothesis:</strong> Local surface information and action conditions will improve prediction on unseen surfaces over matched retrieval and texture-agnostic friction baselines. This comparison remains to be tested.</p>
-            <div className="mt-6 rounded-xl border border-border bg-muted/30 px-5 py-4 text-sm font-medium text-foreground">
-              World state + surface map + action <span aria-hidden="true">→</span><span className="sr-only">predict</span> touch, force and motion, with uncertainty
-            </div>
           </ProposalSection>
 
           <ProposalSection id="context" title="Context and contribution">
             <p>
-              <SourceLink url="https://sparsh-ssl.github.io/">Sparsh</SourceLink> studies tactile representations, <SourceLink url="https://arxiv.org/abs/2408.06506">TacSL</SourceLink> simulates visuotactile sensors, and <SourceLink url="https://arxiv.org/abs/2606.13877">ContactWorld</SourceLink> evaluates predictive manipulation. This proposal tests a bounded contribution: registered surface maps that connect brief observations to reusable contact and motion predictions.
+              Sparsh learns tactile representations, TacSL simulates visuotactile sensors, and ContactWorld
+              benchmarks vision and touch for manipulation. Tactile World would test whether mapping surface
+              properties onto an object makes brief observations reusable across actions. Initial experiments
+              would use controlled vibration and force sensing. Transfer across sensors remains future work.
             </p>
-            <p className="mt-4">Sensor modalities differ across these studies. The initial vibration/force experiments will use controlled sensing and contact conditions; cross-sensor transfer is a later question.</p>
           </ProposalSection>
 
-          <ProposalSection id="completed" title="Work completed so far">
+          <ProposalSection id="completed" title="Completed work">
             <div className="grid gap-4 sm:grid-cols-2">
               {COMPLETED_WORK.map((work) => (
                 <article key={work.title} className="min-w-0 rounded-xl border border-border bg-card p-5">
@@ -143,7 +133,7 @@ export function ResearchProposalPage() {
             </div>
           </ProposalSection>
 
-          <ProposalSection id="aims" title="Three specific aims">
+          <ProposalSection id="aims" title="Specific aims">
             <ol className="divide-y divide-border rounded-xl border border-border">
               {RESEARCH_AIMS.map((aim, index) => (
                 <li key={aim.title} className="flex gap-4 p-5">
@@ -157,9 +147,14 @@ export function ResearchProposalPage() {
             </ol>
           </ProposalSection>
 
-          <ProposalSection id="evaluation" title="Approach and evaluation">
-            <p className="mb-5">Lock splits by surface/object and session before model selection. Separate support observations from query targets; match conditions and budgets across methods. Ablate spatial registration and action conditioning; score held-out locations separately from unseen specimens.</p>
-            <div className="overflow-x-auto rounded-xl border border-border">
+          <ProposalSection id="evaluation" title="Evaluation plan">
+            <p className="mb-5">Fix data splits by surface, object, and session before model selection. Keep input observations separate from prediction targets and give each method the same observation budget. Test the effects of spatial registration and action conditioning, then score held-out locations and unseen specimens separately.</p>
+            <div
+              role="region"
+              aria-label="Planned comparisons by output"
+              tabIndex={0}
+              className="overflow-x-auto rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               <table className="w-full min-w-[600px] text-left text-sm">
                 <caption className="sr-only">Planned comparisons and measurements for each predicted output</caption>
                 <thead className="bg-muted/50 text-foreground">
@@ -180,10 +175,10 @@ export function ResearchProposalPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-5 text-sm">Bootstrap paired results by surface/specimen, grouping sessions. Fix practical error margins from calibration data before held-out testing. If richer representations fail to improve prediction or task outcomes, report that result and retain the stronger simple baseline.</p>
+            <p className="mt-5 text-sm">Set practical error margins from calibration data, then bootstrap paired results by specimen while grouping sessions. Report whether the added inputs improve predictions or task outcomes against the strongest baseline.</p>
           </ProposalSection>
 
-          <ProposalSection id="milestones" title="What remains to be done">
+          <ProposalSection id="milestones" title="Milestones">
             <ol className="space-y-5">
               {RESEARCH_MILESTONES.map((milestone, index) => (
                 <li key={milestone.title} className="flex gap-4">
@@ -195,11 +190,10 @@ export function ResearchProposalPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-sm">Progress is gated by evidence. Dates will be set after access to a calibrated collection rig; scene-scale work depends on successful asset-level validation.</p>
           </ProposalSection>
 
           <ProposalSection id="feasibility" title="Resources, risks and outputs">
-            <p>Existing code supports the next experiments. Physical studies require a tactile rig, calibrated force/position measurements, synchronized logging and compute; robot access is needed for the later task benchmark.</p>
+            <p>Physical studies require synchronized tactile, force, and position measurements from a calibrated rig. The later task benchmark requires robot access.</p>
             <dl className="mt-5 space-y-4 text-sm">
               {RESEARCH_RISKS.map((risk) => (
                 <div key={risk.title}>
@@ -208,7 +202,7 @@ export function ResearchProposalPage() {
                 </div>
               ))}
             </dl>
-            <p className="mt-5 text-sm"><strong className="text-foreground">Planned outputs:</strong> calibrated contact data, frozen benchmarks, a reusable surface-asset format, coupled prediction software, and a technical report covering positive and negative findings.</p>
+            <p className="mt-5 text-sm">The planned outputs are calibrated contact data, reproducible benchmarks, a reusable surface-map format, prediction software, and a technical report.</p>
           </ProposalSection>
 
           <ProposalSection id="references" title="Selected references">
@@ -221,12 +215,6 @@ export function ResearchProposalPage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-6 border-t border-border pt-5">
-              <p className="mb-2 text-xs">Proposal structure informed by</p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
-                {PROPOSAL_WRITING_REFERENCES.map((reference) => <SourceLink key={reference.url} url={reference.url}>{reference.title}</SourceLink>)}
-              </div>
-            </div>
           </ProposalSection>
         </article>
       </div>

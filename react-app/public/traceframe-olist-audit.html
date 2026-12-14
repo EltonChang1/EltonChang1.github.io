@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TraceFrame Audit Report</title>
   <style>
     :root {
@@ -30,6 +31,8 @@
     h2 { font-size: 21px; margin: 32px 0 12px; }
     h3 { font-size: 16px; margin: 18px 0 8px; }
     p { margin: 8px 0; }
+    .table-scroll { overflow-x: auto; }
+    header { overflow-wrap: anywhere; }
     table { background: var(--panel); border: 1px solid var(--line); border-collapse: collapse; width: 100%; }
     th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
     th { background: var(--soft); font-size: 13px; font-weight: 700; }
@@ -63,19 +66,19 @@
   </header>
 
   <h2>Project Health</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Status</th><th>Issues</th></tr>
     <tr><td><span class="status ok">ok</span></td><td>0</td></tr>
-  </table>
-  <table>
+  </table></div>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Severity</th><th>Type</th><th>Message</th></tr>
     
     <tr><td colspan="3">No issues found.</td></tr>
     
-  </table>
+  </table></div>
 
   <h2>Run Context</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Run ID</th><th>Started</th><th>Context</th><th>Notebook</th><th>Script</th></tr>
     
     <tr>
@@ -86,11 +89,11 @@
       <td><code>examples/olist/analysis.py</code></td>
     </tr>
     
-  </table>
+  </table></div>
 
   <h2>Stale Checks</h2>
   <p class="section-note">TraceFrame compares stored dataset hashes with the current local files when this report is generated.</p>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Dataset</th><th>Status</th><th>Path</th><th>Message</th></tr>
     
     <tr>
@@ -114,10 +117,10 @@
       <td>Current file matches tracked hash.</td>
     </tr>
     
-  </table>
+  </table></div>
 
   <h2>Dataset Manifest</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Name</th><th>Rows</th><th>Columns</th><th>Run</th><th>Hash</th></tr>
     
     <tr>
@@ -144,13 +147,13 @@
       <td><code>sha256:6212392bee425f79565c2e593f8fac52bd3d2524b0691e4af46831e489128637</code></td>
     </tr>
     
-  </table>
+  </table></div>
 
   <h2>Data Quality Summary</h2>
   
   <h3>orders</h3>
   <p>Duplicate rows: 0</p>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Column</th><th>Missing values</th><th>Type</th></tr>
     
     <tr><td>customer_id</td><td>0</td><td>str</td></tr>
@@ -161,11 +164,11 @@
     
     <tr><td>order_status</td><td>0</td><td>str</td></tr>
     
-  </table>
+  </table></div>
   
   <h3>order_items</h3>
   <p>Duplicate rows: 0</p>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Column</th><th>Missing values</th><th>Type</th></tr>
     
     <tr><td>freight_value</td><td>0</td><td>float64</td></tr>
@@ -176,23 +179,23 @@
     
     <tr><td>product_id</td><td>0</td><td>str</td></tr>
     
-  </table>
+  </table></div>
   
   <h3>customers</h3>
   <p>Duplicate rows: 0</p>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Column</th><th>Missing values</th><th>Type</th></tr>
     
     <tr><td>customer_id</td><td>0</td><td>str</td></tr>
     
     <tr><td>customer_state</td><td>0</td><td>str</td></tr>
     
-  </table>
+  </table></div>
   
 
   <h2>Lineage</h2>
   <p class="section-note">Use <code>traceframe lineage ARTIFACT</code> to inspect upstream and downstream dependencies for a single artifact.</p>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>ID</th><th>Type</th><th>Name</th></tr>
     
     <tr><td><code>ds_orders_de7f7773</code></td><td>dataset</td><td>orders</td></tr>
@@ -207,9 +210,9 @@
     
     <tr><td><code>sql_monthly_revenue_by_state_97451d9c</code></td><td>sql_result</td><td>monthly_revenue_by_state</td></tr>
     
-  </table>
+  </table></div>
   <h3>Edges</h3>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>From</th><th>To</th><th>Type</th></tr>
     
     <tr>
@@ -242,18 +245,18 @@
       <td>derived_from</td>
     </tr>
     
-  </table>
+  </table></div>
 
   <h2>Metrics</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Name</th><th>Formula</th><th>Source</th><th>Run</th><th>Description</th></tr>
     
     <tr><td>gross_merchandise_value</td><td><code>SUM(price)</code></td><td>order_items_tracked</td><td><code>run_olist_marketplace_analysis_a8e6f5af</code></td><td>Total item revenue for delivered orders in the sample.</td></tr>
     
-  </table>
+  </table></div>
 
   <h2>Chart Evidence</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Name</th><th>Kind</th><th>X</th><th>Y</th><th>Run</th><th>Spec</th><th>Drilldown</th></tr>
     
     <tr>
@@ -266,11 +269,11 @@
       <td><code>chart_chart_monthly_revenue_by_state_chart_533c48bd</code></td>
     </tr>
     
-  </table>
+  </table></div>
 
   <h2>Source Rows</h2>
   <p class="section-note">Samples are stored locally and can be exported with <code>traceframe source-rows ARTIFACT</code>.</p>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Artifact</th><th>Type</th><th>Sample file</th></tr>
     
     <tr><td>orders</td><td>dataset</td><td><code>examples/olist/.traceframe/source_rows/ds_orders_de7f7773_sample.json</code></td></tr>
@@ -287,26 +290,26 @@
     
     <tr><td>monthly_revenue_by_state_chart</td><td>chart</td><td><code>examples/olist/.traceframe/source_rows/chart_monthly_revenue_by_state_chart_533c48bd_sample.json</code></td></tr>
     
-  </table>
+  </table></div>
 
   <h2>Chart Drilldowns</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Chart</th><th>DuckDB file</th><th>Table</th></tr>
     
     <tr><td>monthly_revenue_by_state_chart</td><td><code>examples/olist/.traceframe/source_rows/chart_drilldown.duckdb</code></td><td><code>chart_chart_monthly_revenue_by_state_chart_533c48bd</code></td></tr>
     
-  </table>
+  </table></div>
 
   <h2>Claims</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Claim</th><th>Supports</th><th>Confidence</th><th>Run</th></tr>
     
     <tr><td>State-level monthly revenue uses delivered orders only and joins orders, items, and customers.</td><td>monthly_revenue_by_state, monthly_revenue_by_state_chart</td><td>high</td><td><code>run_olist_marketplace_analysis_a8e6f5af</code></td></tr>
     
-  </table>
+  </table></div>
 
   <h2>Data Quality Checks</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Name</th><th>Type</th><th>Status</th><th>Severity</th><th>Source</th><th>Details</th></tr>
     
     <tr>
@@ -327,24 +330,24 @@
       <td><code>{'columns': ['order_id'], 'duplicate_count': 0}</code></td>
     </tr>
     
-  </table>
+  </table></div>
 
   <h2>Notebook Cell Notes</h2>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>Run</th><th>Cell ID</th><th>Execution</th><th>Source Hash</th><th>Tags</th></tr>
     
     <tr><td colspan="5">No notebook cell notes recorded.</td></tr>
     
-  </table>
+  </table></div>
 
   <h2>Assistant Plans</h2>
   <p class="section-note">TraceFrame assistant planning is local-first. No external API calls are made unless you explicitly run your own local command.</p>
-  <table>
+  <div class="table-scroll" tabindex="0"><table>
     <tr><th>ID</th><th>Mode</th><th>Request</th><th>Steps</th></tr>
     
     <tr><td colspan="4">No assistant plans recorded.</td></tr>
     
-  </table>
+  </table></div>
 
   <h2>Reproducibility</h2>
   <p>Run the analysis script or notebook from the project root, then regenerate this report with <code>traceframe report</code>. Use <code>traceframe stale</code> before relying on old evidence.</p>

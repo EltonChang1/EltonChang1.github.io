@@ -91,3 +91,10 @@ own choices. Retain one page, 11-point Times, two Technical Skills lines, and
 all co-development, prototype, synthetic-task, and validation limits. Squid's
 source evidence and claim limits are recorded in
 [technical_project_selection.md](technical_project_selection.md).
+
+## Software engineering contribution status — December 13, 2026
+
+GitHub still lists the vLLM TPU KV-cache connector PR as open. Dynamo’s
+VRAM-aware pytest PR closed without merging. The ONNX Runtime CUDA and vLLM
+Production Stack probe PRs remain drafts. The software engineering résumé
+credits these as submitted PRs and lists verified merges separately.

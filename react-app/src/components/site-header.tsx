@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 import { BrandHomeLink } from "@/components/brand-logo";
@@ -12,10 +12,6 @@ import { getResumeVersion, RESUME_PAGE_PATH, RESUME_PDF_URL } from "@/constants/
 import { SITE_EMAIL } from "@/constants/social";
 import { cn } from "@/lib/utils";
 
-/**
- * Same shell and scroll behavior as `HeroHeader` on the home page: fixed bar,
- * pill (rounded + border + blur) after scroll, mobile drawer, right-side actions.
- */
 const menuItems = [
   { name: "Home", to: "/" as const },
   { name: "Projects", to: "/projects" as const },
@@ -28,18 +24,17 @@ const menuItems = [
 const navLinkClass =
   "text-muted-foreground hover:text-accent-foreground block duration-150";
 
-function itemIsCurrent(to: string, pathname: string, isActive: boolean) {
-  if (to === RESEARCH_PAGE_PATH) {
-    return (
-      pathname === RESEARCH_PAGE_PATH ||
-      pathname === RESEARCH_PROPOSAL_PAGE_PATH
-    );
-  }
-  return isActive;
+function itemIsCurrent(to: string, pathname: string, hash: string) {
+  if (to === "/#contact") return pathname === "/" && hash === "#contact";
+  if (to === "/") return pathname === "/" && hash !== "#contact";
+  if (to === RESEARCH_PAGE_PATH && pathname === RESEARCH_PROPOSAL_PAGE_PATH) return true;
+  return pathname === to || pathname.startsWith(to + "/");
 }
 
 export function SiteHeader() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const pathname = location.pathname.replace(/\/$/, "") || "/";
+  const { hash } = location;
   const currentResume = pathname.startsWith(`${RESUME_PAGE_PATH}/`)
     ? getResumeVersion(pathname.slice(RESUME_PAGE_PATH.length + 1).replace(/\/$/, ""))
     : undefined;
@@ -78,6 +73,7 @@ export function SiteHeader() {
           >
             <div className="flex w-full justify-between lg:w-auto lg:shrink-0">
               <BrandHomeLink
+                onClick={() => setMenuState(false)}
                 logoClassName={cn(
                   "transition-[height,max-width,opacity] duration-300 ease-out",
                   isScrolled
@@ -88,9 +84,10 @@ export function SiteHeader() {
 
               <button
                 type="button"
-                onClick={() => setMenuState(!menuState)}
+                onClick={() => setMenuState((isOpen) => !isOpen)}
                 aria-label={menuState ? "Close menu" : "Open menu"}
                 aria-expanded={menuState}
+                aria-controls="site-menu"
                 className="relative z-20 -m-2.5 -mr-4 block cursor-pointer p-2.5 lg:hidden"
               >
                 <Menu className="m-auto size-6 duration-200 group-data-[state=active]:scale-0 group-data-[state=active]:rotate-180 group-data-[state=active]:opacity-0" />
@@ -102,43 +99,37 @@ export function SiteHeader() {
               <ul className="flex gap-4 whitespace-nowrap text-sm xl:gap-6">
                 {menuItems.map((item) => (
                   <li key={item.name}>
-                    <NavLink
+                    <Link
                       to={item.to}
-                      className={({ isActive }) =>
-                        cn(
-                          navLinkClass,
-                          itemIsCurrent(item.to, pathname, isActive) &&
-                            "font-semibold text-foreground",
-                        )
-                      }
-                      end={item.to === "/"}
+                      aria-current={itemIsCurrent(item.to, pathname, hash) ? "page" : undefined}
+                      className={cn(
+                        navLinkClass,
+                        itemIsCurrent(item.to, pathname, hash) && "font-semibold text-foreground",
+                      )}
                     >
                       <span>{item.name}</span>
-                    </NavLink>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border border-border/80 bg-background p-6 shadow-2xl shadow-zinc-300/20 group-data-[state=active]:block md:flex-nowrap dark:shadow-none lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:lg:bg-transparent">
+            <div id="site-menu" className="mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border border-border/80 bg-background p-6 shadow-2xl shadow-zinc-300/20 group-data-[state=active]:block md:flex-nowrap dark:shadow-none lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:lg:bg-transparent">
               <div className="lg:hidden">
                 <ul className="space-y-6 text-base">
                   {menuItems.map((item) => (
                     <li key={item.name}>
-                      <NavLink
+                      <Link
                         to={item.to}
-                        className={({ isActive }) =>
-                          cn(
-                            navLinkClass,
-                            itemIsCurrent(item.to, pathname, isActive) &&
-                              "font-semibold text-foreground",
-                          )
-                        }
-                        end={item.to === "/"}
+                        aria-current={itemIsCurrent(item.to, pathname, hash) ? "page" : undefined}
+                        className={cn(
+                          navLinkClass,
+                          itemIsCurrent(item.to, pathname, hash) && "font-semibold text-foreground",
+                        )}
                         onClick={() => setMenuState(false)}
                       >
                         <span>{item.name}</span>
-                      </NavLink>
+                      </Link>
                     </li>
                   ))}
                 </ul>

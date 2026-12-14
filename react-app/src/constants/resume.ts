@@ -15,8 +15,6 @@ export type ResumeVersion = {
   slug: ResumeSlug;
   title: string;
   purpose: string;
-  description: string;
-  focus: string[];
   pdfUrl: string;
   downloadFilename: string;
 };
@@ -26,50 +24,35 @@ export const RESUME_VERSIONS: ResumeVersion[] = [
   {
     slug: "general",
     title: "General",
-    purpose: "Software, data analytics, and machine learning roles",
-    description:
-      "A broad overview of software development, AI systems, infrastructure experience, and selected projects.",
-    focus: ["Software development", "AI systems", "Infrastructure"],
+    purpose: "Software, infrastructure, and machine learning",
     pdfUrl: RESUME_PDF_URL,
     downloadFilename: "Elton_Chang_Resume.pdf",
   },
   {
     slug: "software-engineering",
     title: "Software Engineering",
-    purpose: "Full-stack and AI engineering roles",
-    description:
-      "Shows full-stack web and mobile development, LLM applications, and cloud infrastructure through experience, projects, and open-source contributions.",
-    focus: ["Full-stack development", "AI engineering", "Cloud infrastructure"],
+    purpose: "Full-stack development, AI systems, and cloud infrastructure",
     pdfUrl: "/resumes/software-engineering.pdf",
     downloadFilename: "Elton_Chang_Software_Engineering_Resume.pdf",
   },
   {
     slug: "robotics",
     title: "Robotics Research",
-    purpose: "Robotics research assistant and engineering roles",
-    description:
-      "Emphasizes independent tactile prediction and contact-mechanics research, with an interest in action-conditioned world models.",
-    focus: ["Tactile prediction", "Contact mechanics", "Model evaluation"],
+    purpose: "Tactile prediction, contact mechanics, and model evaluation",
     pdfUrl: "/resumes/robotics.pdf",
     downloadFilename: "Elton_Chang_Robotics_Research_Resume.pdf",
   },
   {
     slug: "research",
     title: "Research Engineering",
-    purpose: "Research software and experimental engineering roles",
-    description:
-      "Leads with Squid’s C++ firmware and ROS 2 data-collection software, tactile experiments, and reproducible research tooling.",
-    focus: ["C++ and ROS 2", "Experimental methods", "Reproducibility"],
+    purpose: "C++ firmware, ROS 2, and reproducible experiments",
     pdfUrl: "/resumes/research.pdf",
     downloadFilename: "Elton_Chang_Research_Engineering_Resume.pdf",
   },
   {
     slug: "data-science",
     title: "Data Science",
-    purpose: "Data science and research analytics roles",
-    description:
-      "Emphasizes traceable analytics, machine-learning evaluation, data-quality checks, and agent-based policy simulation.",
-    focus: ["Machine learning", "Data quality", "Policy simulation"],
+    purpose: "Machine learning, data quality, and policy simulation",
     pdfUrl: "/resumes/data-science.pdf",
     downloadFilename: "Elton_Chang_Data_Science_Resume.pdf",
   },

@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from "react";
 import { Link } from "react-router-dom";
 
 import { BRAND_LOGO_SRC, BRAND_NAME } from "@/constants/brand";
@@ -48,15 +49,18 @@ export function BrandLockup({ className, imgClassName }: BrandLockupProps) {
 type BrandHomeLinkProps = {
   className?: string;
   logoClassName?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 
 export function BrandHomeLink({
   className,
   logoClassName,
+  onClick,
 }: BrandHomeLinkProps) {
   return (
     <Link
       to="/"
+      onClick={onClick}
       className={cn(
         "inline-flex min-w-0 max-w-full items-center rounded-md outline-none transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
@@ -72,6 +76,7 @@ export function BrandHomeLink({
         className={cn(
           "h-11 w-auto max-w-[min(260px,72vw)] object-contain object-left opacity-90 sm:h-12 sm:max-w-[min(300px,70vw)] md:h-14 md:max-w-[min(340px,65vw)] lg:h-14",
           logoClassName,
+  onClick,
         )}
       />
     </Link>

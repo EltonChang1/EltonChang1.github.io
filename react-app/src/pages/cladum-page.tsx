@@ -41,11 +41,10 @@ export function CladumPage() {
             Why simulate touch?
           </h2>
           <p className="max-w-3xl leading-relaxed text-muted-foreground">
-            Touch can tell a robot how much pressure it’s applying or when an
-            object starts to slip. Cladum is developing software that simulates
-            how touch sensors respond to contact. The goal is to help robotics
-            teams generate synthetic touch data and explore how a robot could
-            use that feedback to handle delicate or slippery objects.
+            Cladum is developing software to simulate how tactile sensors respond
+            to contact. The goal is to help robotics teams generate synthetic
+            touch data and study how robots can detect pressure or slip when
+            handling objects.
           </p>
         </section>
 
@@ -58,11 +57,10 @@ export function CladumPage() {
               The browser demo
             </h2>
             <p className="leading-relaxed text-muted-foreground">
-              Drive a two-armed robot and pick up objects in a virtual kitchen or
-              lab. The demo simulates contact using MuJoCo and shows estimated
-              pressure and shear across the gripper pads. The prototype tactile
-              models were trained on simulated gel behavior. Validation against
-              physical sensors is still ahead.
+              Drive a two-armed robot in a virtual kitchen or lab. The MuJoCo demo
+              shows simulated grip contact forces. Tactile rendering is in
+              development, and the prototype sensor models still need validation
+              against physical sensors.
             </p>
           </div>
           <img

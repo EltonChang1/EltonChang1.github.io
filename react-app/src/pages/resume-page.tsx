@@ -22,36 +22,22 @@ export function ResumePage() {
     <div className="min-h-full bg-background">
       <InnerPageHero
         title="Résumés"
-        subtitle="Same person, different angles. Pick the version closest to the role you’re hiring for; each one is a one-page, text-based PDF."
+        subtitle="Preview or download a one-page, text-based PDF."
         className="pb-10 md:pb-12 lg:pb-14"
       />
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
         <nav aria-labelledby="resume-contents-heading">
-          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              id="resume-contents-heading"
-              className="text-2xl font-semibold tracking-tight text-foreground"
-            >
-              Table of contents
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              {RESUME_VERSIONS.length} versions · Preview and download
-            </p>
-          </div>
-          <ol className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
-            {RESUME_VERSIONS.map((resume, index) => (
+          <h2 id="resume-contents-heading" className="sr-only">
+            Résumé versions
+          </h2>
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+            {RESUME_VERSIONS.map((resume) => (
               <li key={resume.slug}>
                 <Link
                   to={resumePagePath(resume.slug)}
-                  className="group grid grid-cols-[1.5rem_minmax(0,1fr)] gap-3 px-5 py-6 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:grid-cols-[2rem_1fr_auto] sm:gap-6 sm:px-8 sm:py-8"
+                  className="group grid grid-cols-1 gap-3 px-5 py-6 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:grid-cols-[1fr_auto] sm:gap-6 sm:px-8 sm:py-8"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pt-1 font-mono text-sm text-muted-foreground"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <div className="min-w-0">
                     <h3 className="text-xl font-semibold tracking-tight text-foreground md:text-2xl">
                       {resume.title}
@@ -59,23 +45,15 @@ export function ResumePage() {
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
                       {resume.purpose}
                     </p>
-                    <ul
-                      aria-label={`${resume.title} focus areas`}
-                      className="mt-4 hidden flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground sm:flex"
-                    >
-                      {resume.focus.map((focus) => (
-                        <li key={focus}>{focus}</li>
-                      ))}
-                    </ul>
                   </div>
-                  <span className="col-start-2 flex items-center gap-2 self-center text-sm font-medium text-foreground sm:col-start-auto">
+                  <span className="flex items-center gap-2 self-center text-sm font-medium text-foreground">
                     View résumé
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </span>
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
       </section>
     </div>
@@ -176,18 +154,12 @@ export function ResumeDetailPage() {
         <div className="grid items-start gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
           <ResumeNavigation />
           <div className="min-w-0">
-            <p className="mb-5 text-sm leading-relaxed text-muted-foreground md:text-base">
-              {resume.description}
-            </p>
             <iframe
               key={resume.slug}
               src={`${resume.pdfUrl}#view=FitH`}
               title={`Elton Chang ${resume.title} résumé PDF`}
               className="h-[78svh] min-h-[500px] w-full rounded-2xl border border-border/80 bg-card shadow-sm md:min-h-[680px]"
             />
-            <p className="mt-4 text-sm text-muted-foreground">
-              If the preview is unavailable, use Open PDF or Download PDF above.
-            </p>
           </div>
         </div>
       </section>

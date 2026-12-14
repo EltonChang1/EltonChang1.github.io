@@ -1,12 +1,21 @@
-import { useLayoutEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 
 /** Scrolls to #anchor when the URL contains a hash (e.g. /#contact, /projects#marketpulse). */
 export function ScrollToHash() {
   const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const previousPathname = useRef(pathname);
 
   useLayoutEffect(() => {
-    if (!hash) return;
+    const changedPage = previousPathname.current !== pathname;
+    previousPathname.current = pathname;
+    if (!hash) {
+      if (navigationType === "PUSH" || (navigationType === "REPLACE" && changedPage)) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      return;
+    }
     const id = hash.replace("#", "");
     const el =
       document.getElementById(id) ??
@@ -19,7 +28,7 @@ export function ScrollToHash() {
         block: "start",
       });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, navigationType]);
 
   return null;
 }

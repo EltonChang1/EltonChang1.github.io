@@ -9,36 +9,25 @@ import {
   ABOUT_LEDE,
   ABOUT_PHOTO,
   ABOUT_STORY,
-  RECENTLY_READ_PAPERS,
-  NOW_ITEMS,
-  TOOLBOX,
+  SELECTED_PAPERS,
 } from "@/data/about";
 import { FEATURED_PROJECTS } from "@/data/projects";
 import {
-  CONTRIBUTION_STATS,
   FEATURED_CONTRIBUTIONS,
+  MERGED_CONTRIBUTION_COUNT,
 } from "@/data/open-source";
 
 import { IconGithub, IconLinkedin } from "@/components/brand-icons";
 import { SITE_TITLE } from "@/constants/brand";
-import { RESUME_PAGE_PATH, RESUME_PDF_URL } from "@/constants/resume";
 import { LINKEDIN_URL, SITE_EMAIL } from "@/constants/social";
 import { cn } from "@/lib/utils";
-import { ArrowRight, FileDown, GitPullRequest, Mail } from "lucide-react";
+import { GitPullRequest } from "lucide-react";
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <h2 className="mb-8 text-center text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
       {children}
     </h2>
-  );
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-      {children}
-    </p>
   );
 }
 
@@ -52,27 +41,24 @@ function AboutSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div className="min-w-0">
-            <Eyebrow>About</Eyebrow>
             <h2
               id="about-heading"
-              className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+              className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
             >
-              Hi, I’m Elton.
+              About me
             </h2>
             <p className="mt-6 text-xl leading-relaxed text-foreground md:text-2xl md:leading-relaxed">
               {ABOUT_LEDE}
             </p>
-            <div className="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground">
-              {ABOUT_STORY.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {ABOUT_STORY}
+            </p>
 
             <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Recently read papers
+              Selected reading
             </h3>
             <div className="mt-4 space-y-5">
-              {RECENTLY_READ_PAPERS.map(({ topic, papers }) => (
+              {SELECTED_PAPERS.map(({ topic, papers }) => (
                 <div key={topic}>
                   <h4 className="mb-2 text-sm font-medium text-muted-foreground">
                     {topic}
@@ -94,36 +80,6 @@ function AboutSection() {
                 </div>
               ))}
             </div>
-
-            <h3 className="mt-12 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Right now
-            </h3>
-            <ul className="mt-4 divide-y divide-border/70 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
-              {NOW_ITEMS.map((item) => (
-                <li key={item.title}>
-                  <Link
-                    to={item.link.to}
-                    className="group flex flex-col gap-2 px-5 py-4 transition-colors duration-150 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-                  >
-                    <span className="min-w-0">
-                      <span className="block font-medium text-foreground">
-                        {item.title}
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                        {item.detail}
-                      </span>
-                    </span>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground">
-                      {item.link.label}
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="size-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                      />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Shown first visually; the heading stays first for screen readers. */}
@@ -143,47 +99,6 @@ function AboutSection() {
               {ABOUT_PHOTO.caption}
             </figcaption>
           </figure>
-        </div>
-
-        <div className="mt-14 border-t border-border/70 pt-10 md:mt-16">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            What I build with
-          </h3>
-          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {TOOLBOX.map((group) => (
-              <div key={group.label}>
-                <p className="mb-3 font-medium text-foreground">{group.label}</p>
-                <ul aria-label={group.label} className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li key={item}>
-                      <Badge
-                        variant="secondary"
-                        className="px-3 py-1 text-sm transition-colors duration-150 hover:bg-muted-foreground/10 hover:text-foreground"
-                      >
-                        {item}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <div className="flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <Link to={RESUME_PAGE_PATH}>View résumé</Link>
-              </Button>
-              <Button size="lg" variant="outline" className="gap-2" asChild>
-                <a href={RESUME_PDF_URL} download>
-                  <FileDown className="h-4 w-4" />
-                  Download PDF
-                </a>
-              </Button>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              The résumé is the shorter, slightly more serious cut.
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -288,26 +203,9 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionTitle>Open Source Contributions</SectionTitle>
           <p className="mx-auto mb-8 max-w-3xl text-center text-lg leading-relaxed text-muted-foreground">
-            I like the unglamorous fixes: a flaky test, parser settings that
-            went stale between query files, a date slider that broke on
-            same-day ranges. Here are a few that landed, with more in review
-            across AI inference and data tooling.
+            {MERGED_CONTRIBUTION_COUNT} merged upstream pull requests, including fixes in
+            Apache DataFusion, SQLFluff, and HoloViz Panel.
           </p>
-          <div className="mx-auto mb-10 grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-4">
-            {CONTRIBUTION_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-xl border border-border/70 bg-muted/20 p-4 text-center"
-              >
-                <p className="text-2xl font-semibold text-foreground">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
           <div className="grid gap-5 lg:grid-cols-3">
             {FEATURED_CONTRIBUTIONS.map((contribution) => (
               <OpenSourceCard
@@ -334,9 +232,7 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
           <SectionTitle>Say hello</SectionTitle>
           <p className="mx-auto mb-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Building something where the answer has to be right? Hiring for
-            software, AI, data, or robotics research? Or just want to compare
-            notes? Email is the fastest way to reach me.
+            Email me about engineering roles, research collaborations, or projects.
           </p>
           <a
             href={`mailto:${SITE_EMAIL}`}
@@ -362,13 +258,6 @@ export function HomePage() {
               aria-label="LinkedIn"
             >
               <IconLinkedin className="h-5 w-5" />
-            </a>
-            <a
-              href={`mailto:${SITE_EMAIL}`}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-foreground transition-colors duration-150 hover:bg-primary hover:text-primary-foreground"
-              aria-label="Email"
-            >
-              <Mail className="h-5 w-5" />
             </a>
           </div>
         </div>

@@ -1,12 +1,5 @@
-/** Public research summary: implementation and evaluation scope reviewed 2026-10-13. */
-export const PROPOSAL_UPDATED = "2026-10-13";
-
-/**
- * End state of Tactile World. The first study is narrower and does not claim
- * this engine exists.
- */
 export const TACTILE_ULTIMATE_OBJECTIVE =
-  "A physics engine in which surface texture is contact state. Spatially registered tactile and mechanical properties condition rigid-body dynamics, so a simulated interaction predicts vibration, contact force, and object motion rather than treating friction as one global constant.";
+  "A physics engine that uses spatially registered surface properties to predict vibration, contact force, and object motion.";
 
 export const PROPOSAL_SECTIONS = [
   { id: "question", label: "Research question" },
@@ -24,7 +17,7 @@ export const COMPLETED_WORK = [
     title: "Brief-touch prediction",
     status: "Recorded-data development",
     description:
-      "Built a Python/PyTorch vibration-prediction pipeline; reproduced 1,878 sensor windows and 22 saved prediction arrays. Retrieval leads the current encoder. Evaluation specimens were reused; reserved-specimen testing remains pending.",
+      "Built a Python and PyTorch pipeline that predicts vibration spectra. Verification reproduced 1,878 sensor windows and 22 prediction arrays. Retrieval led the encoder on reused development specimens. Twenty reserved specimens remain untested.",
     sources: [
       { label: "Study and code", url: "https://github.com/EltonChang1/tactile-contact-research" },
       { label: "Verification", url: "https://github.com/EltonChang1/tactile-contact-research/blob/main/docs/matched_validation_review.md" },
@@ -34,7 +27,7 @@ export const COMPLETED_WORK = [
     title: "Contact mechanics",
     status: "Software and synthetic pilot",
     description:
-      "Implemented eight force estimators and controls, calibrated-data import, and analytical stopping/release calculations. A 450-trial synthetic pilot exercised the pipeline. Physical force and free-motion validation remain pending.",
+      "Implemented eight force estimators and controls, calibrated-data import, and stopping and release calculations. A 450-trial synthetic pilot exercised the pipeline. Physical force and free-motion validation are pending.",
     sources: [
       { label: "Code and report", url: "https://github.com/EltonChang1/brief-touch-mechanics/blob/main/docs/execution-report.md" },
     ],
@@ -43,7 +36,7 @@ export const COMPLETED_WORK = [
     title: "Squid collection stack",
     status: "Software and mechanical design",
     description:
-      "Built RP2040 firmware, ROS 2 publishers, MCAP logging, synchronization/fault-injection tools, and mechanical design files. Physical assembly, calibration, and measured acquisition performance still require validation.",
+      "Built RP2040 firmware, ROS 2 publishers, MCAP logging, synchronization tests, and mechanical design files. Assembly, calibration, and acquisition performance still need physical verification.",
     sources: [
       { label: "Collection stack", url: "https://github.com/EltonChang1/squid" },
       { label: "Verification scope", url: "https://github.com/EltonChang1/squid/blob/main/docs/verification.md" },
@@ -53,7 +46,7 @@ export const COMPLETED_WORK = [
     title: "Data foundations",
     status: "Tools and proposed protocol",
     description:
-      "Built tactile ingestion/export tools, published-dataset adapters, and Open X-Embodiment interfaces. Drafted a synchronized-contact protocol and data contract. Dataset coverage, new physical recordings, and tactile policy training remain separate milestones.",
+      "Built tactile data tools, dataset adapters, and Open X-Embodiment interfaces. Drafted a synchronized-contact collection protocol. Physical data collection and tactile policy training remain future work.",
     sources: [
       { label: "Data toolkit", url: "https://github.com/EltonChang1/tactile-data-toolkit" },
       { label: "Protocol proposal", url: "https://github.com/EltonChang1/tactile-collection-standard/blob/main/docs/PROPOSAL.md" },
@@ -65,17 +58,17 @@ export const RESEARCH_AIMS = [
   {
     title: "Calibrate contact prediction",
     description:
-      "Measure whether brief touch improves vibration and tangential-force prediction across unseen surfaces and motion conditions. Produce a calibrated dataset and a reproducible baseline comparison.",
+      "Collect calibrated data and test whether brief touch improves vibration and tangential-force prediction on unseen surfaces and motions.",
   },
   {
     title: "Represent an object's surface",
     description:
-      "Attach local tactile and mechanical properties, with uncertainty, to a registered 3D object. Test held-out surface locations before combining objects into a reusable asset library.",
+      "Map local tactile and mechanical properties onto a 3D object. Estimate uncertainty and evaluate on held-out surface locations.",
   },
   {
     title: "Predict the consequences of actions",
     description:
-      "Couple surface maps to a physics engine. Validate free sliding and stopping before evaluating a bounded slide-to-target task, then extend to room scenes and multi-step rollouts.",
+      "Connect surface maps to a physics engine. Validate free sliding and stopping before testing whether the model can move an object to a target.",
   },
 ] as const;
 
@@ -99,8 +92,8 @@ export const EVALUATION_PLAN = [
 
 export const RESEARCH_MILESTONES = [
   {
-    title: "Freeze the scientific study",
-    exit: "Lock support/query rules, complete familiar-condition coverage, and score the 20 reserved specimens with a frozen protocol.",
+    title: "Freeze the vibration benchmark",
+    exit: "Fix the input and scoring rules, complete familiar-condition coverage, and evaluate the 20 reserved specimens.",
   },
   {
     title: "Measure one controlled contact pair",
@@ -108,11 +101,11 @@ export const RESEARCH_MILESTONES = [
   },
   {
     title: "Validate one reusable asset",
-    exit: "Test local maps, independent free-motion trials, engine calibration, and one matched slide-to-target task.",
+    exit: "Compare predicted and measured motion in independent trials, then evaluate one slide-to-target task.",
   },
   {
     title: "Expand to a tactile world",
-    exit: "Add heterogeneous objects and spatially varying surfaces; evaluate held-out locations, room scenes and multi-step action rollouts.",
+    exit: "After asset-level validation, add objects with varied surfaces and evaluate room scenes and multi-step rollouts.",
   },
 ] as const;
 
@@ -134,12 +127,7 @@ export const RESEARCH_RISKS = [
 export const SCIENTIFIC_REFERENCES = [
   { title: "Touch and Go", year: "2022", description: "Human-collected paired vision and touch in natural environments.", url: "https://touch-and-go.github.io/" },
   { title: "Sparsh", year: "2024", description: "Self-supervised representations and benchmarks for vision-based tactile sensors.", url: "https://sparsh-ssl.github.io/" },
-  { title: "TacSL", year: "2024; revised 2025", description: "Visuotactile sensor simulation and learning for contact-rich manipulation.", url: "https://arxiv.org/abs/2408.06506" },
+  { title: "TacSL", year: "2024, revised 2025", description: "Visuotactile sensor simulation and learning for contact-rich manipulation.", url: "https://arxiv.org/abs/2408.06506" },
   { title: "ContactWorld", year: "2026, preprint", description: "Representation comparisons for vision-tactile world models and predictive planning.", url: "https://arxiv.org/abs/2606.13877" },
-] as const;
-
-export const PROPOSAL_WRITING_REFERENCES = [
-  { title: "MIT EECS", url: "https://mitcommlab.mit.edu/eecs/commkit/thesis-proposal/" },
-  { title: "Stanford", url: "https://undergradresearch.stanford.edu/apply/writing-project-proposal/detailed-project-proposal-guidelines" },
-  { title: "DARPA's Heilmeier questions", url: "https://www.darpa.mil/about/heilmeier-catechism" },
+  { title: "Tactile literature catalog", year: "2026", description: "99 papers on tactile sensing, contact mechanics, world models, and simulation.", url: "https://github.com/EltonChang1/tactile-contact-research/blob/main/docs/paper_dictionary.md" },
 ] as const;

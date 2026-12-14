@@ -1,6 +1,3 @@
-import { RESEARCH_PROPOSAL_PAGE_PATH } from "@/constants/research";
-import { MERGED_CONTRIBUTION_COUNT } from "@/data/open-source";
-
 export const ABOUT_PHOTO = {
   src: "/images/elton.jpg",
   alt: "Elton sitting on the floor checking his phone while a white-and-gray cat on the couch behind him rests a paw on his head.",
@@ -10,70 +7,12 @@ export const ABOUT_PHOTO = {
 } as const;
 
 export const ABOUT_LEDE =
-  "I work on AI safety and interpretability, and I study how touch can inform physics simulation.";
+  "I studied computer science at UC Santa Cruz and data analytics at Carnegie Mellon. My independent research spans AI interpretability and tactile sensing.";
 
-export const ABOUT_STORY = [
-  "I still build for an audience of one. My Pokémon Go radar and stock dashboard got daily use, which is the most honest review I know.",
-] as const;
+export const ABOUT_STORY =
+  "I also build tools I use myself, including a Pokémon Go radar and a market dashboard.";
 
-export type NowItem = {
-  title: string;
-  detail: string;
-  link: { label: string; to: string };
-};
-
-export const NOW_ITEMS: NowItem[] = [
-  {
-    title: "Co-founding AMOS",
-    detail:
-      "Verified AI analysis that runs inside a company’s own walls. We’re looking for design partners.",
-    link: { label: "See AMOS", to: "/projects#amos" },
-  },
-  {
-    title: "Building Assay",
-    detail:
-      "Isolated SQL, claim checks, and one fenced release. The technical report is up, including a 24-episode pilot that released nothing. The comparison study is still ahead.",
-    link: { label: "See Assay", to: "/projects#assay" },
-  },
-  {
-    title: "Running Ashe System",
-    detail:
-      "AOG Shield spots the missing part before it grounds a plane, and shows its reasoning.",
-    link: { label: "See Ashe", to: "/projects#ashe" },
-  },
-  {
-    title: "Researching touch",
-    detail:
-      "Can a brief touch predict how a surface will feel and how an object will slide? Independent research, in progress.",
-    link: { label: "Read the proposal", to: RESEARCH_PROPOSAL_PAGE_PATH },
-  },
-  {
-    title: "Fixing things upstream",
-    detail: `${MERGED_CONTRIBUTION_COUNT} pull requests merged into projects like Apache DataFusion, Panel, and statsmodels, with inference fixes in review at vLLM and Dynamo.`,
-    link: { label: "See contributions", to: "/open-source" },
-  },
-];
-
-export const TOOLBOX = [
-  {
-    label: "Languages",
-    items: ["Python", "TypeScript", "Rust", "SQL", "Go", "Java", "C/C++"],
-  },
-  {
-    label: "Apps & APIs",
-    items: ["React", "Next.js", "React Native", "Node.js", "FastAPI", "Axum"],
-  },
-  {
-    label: "Data & ML",
-    items: ["pandas", "Polars", "DuckDB", "Spark", "PyTorch", "XGBoost"],
-  },
-  {
-    label: "Infrastructure",
-    items: ["Docker", "Kubernetes", "Terraform", "Google Cloud", "ROS 2"],
-  },
-] as const;
-
-export const RECENTLY_READ_PAPERS = [
+export const SELECTED_PAPERS = [
   {
     topic: "AI safety",
     papers: [
