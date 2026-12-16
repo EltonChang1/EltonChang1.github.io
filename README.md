@@ -1,4 +1,4 @@
-This repository hosts my personal website and projects. Live site:
+Go visit my site! gogogo! 
 
 - **Website:** https://eltonchang1.github.io
 
